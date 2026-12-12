@@ -28,4 +28,9 @@ A bus ticket booking and management system with a console version written in C++
 
 **Admin password:** `admin123`
 
-## Project Structure
+## Team Members
+- Zainab Malik (02-135262-032)
+- Fatima Javed (02-135262-017)
+- Abeer Zehra (02-135262-007)
+
+
