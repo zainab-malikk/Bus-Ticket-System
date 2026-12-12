@@ -56,6 +56,8 @@ var buses=[
 {no:105,name:"Comfort Line",from:"Karachi",to:"Quetta",time:"09:00 PM",fare:2500,seats:{}}];
 var tickets=[],revenue=0,viewBus=0,bookBus=0,sel=[],admin=false,confirmId=null,bookMsg="",manMsg="",adminMsg="",lastTk=[];
 var tabs=["Buses & Seats","Book Ticket","Cancel / Search","Admin"],cur=0;
+function save(){try{localStorage.setItem("bts",JSON.stringify({t:tickets,r:revenue,s:buses.map(function(b){return b.seats})}))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem("bts"));if(d){tickets=d.t;revenue=d.r;d.s.forEach(function(s,i){buses[i].seats=s})}}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function free(b){return SEATS-Object.keys(buses[b].seats).length}
 function price(b,age){var p=buses[b].fare;return(age<12||age>=60)?p/2:p}
@@ -114,7 +116,7 @@ function book(){
   data.push([s,n,a])}
  data.forEach(function(d){var id=1001+tickets.length,t={id:id,name:d[1],age:d[2],bus:bookBus,seat:d[0],paid:price(bookBus,d[2]),active:true};
   tickets.push(t);buses[bookBus].seats[d[0]]=id;revenue+=t.paid;lastTk.push(tickets.length-1)});
- sel=[];bookMsg=["ok","Booking successful! "+data.length+" ticket(s) issued."];draw()}
+ sel=[];bookMsg=["ok","Booking successful! "+data.length+" ticket(s) issued."];save();draw()}
 function find(id){for(var i=0;i<tickets.length;i++)if(tickets[i].id===id)return tickets[i];return null}
 var lastQ=null;
 function searchId(){var id=parseInt(document.getElementById("sid").value,10),t=find(id);confirmId=null;
@@ -123,11 +125,11 @@ function searchName(){var n=document.getElementById("snm").value.trim().toLowerC
  if(!n||!r.length){manMsg=["err","No tickets found for that name."];lastQ=null}else{manMsg="";lastQ=["name",n]}draw()}
 function doCancel(id){var t=find(id);if(!t||!t.active)return;
  var refund=t.paid*REFUND;t.active=false;delete buses[t.bus].seats[t.seat];revenue-=refund;confirmId=null;
- manMsg=["ok","Ticket cancelled. Refund (80%): Rs. "+refund];
+ manMsg=["ok","Ticket cancelled. Refund (80%): Rs. "+refund];save();
  draw()}
 function renderOut(){if(!lastQ)return "";if(lastQ[0]==="id"){var t=find(lastQ[1]);return t?ticketHTML(t,true):""}return tickets.filter(function(x){return x.name.toLowerCase()===lastQ[1]}).map(function(x){return ticketHTML(x,true)}).join("")}
 function login(){if(document.getElementById("pw").value===PASS){admin=true;adminMsg=""}else adminMsg="Wrong password! Access denied.";draw()}
-draw();
+load();draw();
 </script>
 </body>
 </html>
