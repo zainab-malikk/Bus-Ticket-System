@@ -2,7 +2,7 @@
 
 A bus ticket booking and management system with a console version written in C++ and a web-based GUI.
 
-**Live demo:** https://zainabmalik79616-jpg.github.io/Bus-Ticket-System/gui/
+**Live demo:** https://zainab-malikk.github.io/Bus-Ticket-System/gui/
 
 ## Features
 - View 5 buses with timings, fares and seat availability
