@@ -5,108 +5,137 @@
 <title>Bus Ticket Management System</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--tx:#1a2233;--mut:#667085;--pri:#2563eb;--bd:#dde3ee;--ok:#16a34a;--bad:#dc2626;--seat:#e8f0fe;
+:root{--bg:#f3f5fb;--card:#fff;--tx:#17203a;--mut:#667085;--pri:#4f46e5;--pri2:#06b6d4;--bd:#e3e7f2;--ok:#16a34a;--bad:#e11d48;--seat:#eef2ff;--shadow:0 6px 24px rgba(30,40,90,.08);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#1a2030;--tx:#e8ecf5;--mut:#9aa6bd;--pri:#5b8cff;--bd:#2c3550;--seat:#232c45}}
-:root[data-theme="dark"]{--bg:#0f1420;--card:#1a2030;--tx:#e8ecf5;--mut:#9aa6bd;--pri:#5b8cff;--bd:#2c3550;--seat:#232c45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1020;--card:#161c33;--tx:#eaeefc;--mut:#9aa6c8;--pri:#7c83ff;--bd:#27304f;--seat:#1f2747;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0c1020;--card:#161c33;--tx:#eaeefc;--mut:#9aa6c8;--pri:#7c83ff;--bd:#27304f;--seat:#1f2747;--shadow:0 6px 24px rgba(0,0,0,.35)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:20px 16px 8px;max-width:960px;margin:auto}
-h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--mut)}
-nav{display:flex;gap:6px;max-width:960px;margin:8px auto;padding:0 16px;overflow-x:auto}
-nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font:inherit}
-nav button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-main{max-width:960px;margin:auto;padding:8px 16px 40px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
-.sc{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:560px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}th{color:var(--mut);font-weight:600;font-size:13px}
-tr.pick{cursor:pointer}tr.pick:hover,tr.sel{background:var(--seat)}
-input,select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);max-width:100%}
-.btn{background:var(--pri);color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit}
-.btn.red{background:var(--bad)}.btn.gray{background:var(--mut)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#06b6d4);color:#fff;padding:28px 16px 64px}
+.hw{max-width:980px;margin:auto}
+.hero h1{margin:0;font-size:26px;letter-spacing:-.3px}.hero p{margin:4px 0 14px;opacity:.9}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:13px}
+nav{display:flex;gap:4px;max-width:980px;margin:-28px auto 12px;padding:5px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto;position:relative;width:calc(100% - 24px)}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px 12px;border-radius:12px;cursor:pointer;white-space:nowrap;font:inherit;font-weight:600;transition:.15s}
+nav button:hover{color:var(--tx)}nav button.on{background:linear-gradient(135deg,var(--pri),#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.35)}
+main{max-width:980px;margin:auto;padding:4px 16px 48px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+h3{margin:0 0 10px;font-size:17px}.mut{color:var(--mut)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.bc{border:2px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;background:var(--card);transition:.15s}
+.bc:hover{transform:translateY(-2px);border-color:var(--pri)}.bc.sel{border-color:var(--pri);background:var(--seat)}
+.bt{display:flex;justify-content:space-between;align-items:center}.bt b{font-size:17px}
+.pill{background:var(--seat);color:var(--pri);padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700}
+.rt{margin:6px 0 10px;font-weight:600}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri2),var(--pri));border-radius:6px}
+.bc small,.sm{color:var(--mut);font-size:13px}
+.busbody{display:inline-block;border:3px solid var(--bd);border-radius:26px 26px 14px 14px;padding:12px 16px 16px;background:var(--card)}
+.front{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:1px;border-bottom:2px dashed var(--bd);padding-bottom:8px;margin-bottom:10px}
+.sg{display:grid;grid-template-columns:42px 42px 16px 42px 42px 42px;gap:6px}
+.seat{height:38px;border-radius:9px 9px 5px 5px;border:1px solid var(--bd);border-bottom-width:4px;background:var(--seat);color:var(--tx);cursor:pointer;font:inherit;font-weight:600;transition:.12s}
+.seat:hover:not(:disabled){transform:translateY(-2px);border-color:var(--pri)}
+.seat.x{background:var(--bd);color:var(--mut);cursor:not-allowed;text-decoration:line-through;opacity:.75}
+.seat.on{background:var(--pri);color:#fff;border-color:#3730a3}.seat:disabled:not(.x){cursor:default}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:var(--mut)}.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--bd)}
+.two{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}@media(max-width:700px){.two{grid-template-columns:1fr}}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.seats{display:inline-block;padding:10px;border:2px solid var(--bd);border-radius:14px}
-.sr{display:flex;gap:6px;margin:6px 0}.aisle{width:18px}
-.seat{width:40px;height:36px;border-radius:7px;border:1px solid var(--bd);background:var(--seat);color:var(--tx);cursor:pointer;font:inherit}
-.seat.x{background:var(--bd);color:var(--mut);cursor:not-allowed;text-decoration:line-through}
-.seat.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.msg{padding:10px 12px;border-radius:8px;margin:8px 0}.msg.ok{background:rgba(22,163,74,.15);color:var(--ok)}.msg.err{background:rgba(220,38,38,.15);color:var(--bad)}
-.tk{border:2px dashed var(--pri);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--card)}
-.tk h3{margin:0 0 6px}.tk div{color:var(--mut)}.tk b{color:var(--tx)}
-.st-c{color:var(--ok);font-weight:600}.st-x{color:var(--bad);font-weight:600}
-.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat div{background:var(--seat);padding:12px;border-radius:10px}.stat b{display:block;font-size:20px}
+input{font:inherit;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);max-width:100%;transition:.15s}
+input:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.2)}
+.btn{background:linear-gradient(135deg,var(--pri),#7c3aed);color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;transition:.15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.red{background:var(--bad)}.btn.gray{background:var(--mut)}
+.sum{background:var(--seat);border-radius:12px;padding:12px 14px;margin:10px 0}.sum b{font-size:20px}
+.msg{padding:11px 14px;border-radius:12px;margin:10px 0;font-weight:500}.msg.ok{background:rgba(22,163,74,.14);color:var(--ok)}.msg.err{background:rgba(225,29,72,.13);color:var(--bad)}
+.tkt{display:flex;border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;margin:12px 0;background:var(--card);box-shadow:var(--shadow)}
+.tl{background:linear-gradient(160deg,var(--pri),#7c3aed);color:#fff;padding:14px;min-width:96px;text-align:center;display:flex;flex-direction:column;justify-content:center;border-right:3px dashed var(--bg)}
+.tl small{opacity:.8;font-size:10px;letter-spacing:1px}.tl b{font-size:22px}
+.code{height:26px;margin-top:8px;border-radius:3px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 6px,transparent 6px 9px)}
+.tr{padding:14px 16px;flex:1}.tr .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.route{font-weight:700;font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}.meta small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.st{padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}.st-c{background:rgba(22,163,74,.15);color:var(--ok)}.st-x{background:rgba(225,29,72,.14);color:var(--bad)}
+.note{margin-top:8px;color:var(--ok);font-size:13px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stat div{background:linear-gradient(135deg,var(--seat),var(--card));border:1px solid var(--bd);padding:14px;border-radius:14px;color:var(--mut);font-size:13px}.stat b{display:block;font-size:24px;color:var(--tx)}
+.chip{display:inline-block;background:var(--seat);color:var(--pri);border-radius:8px;padding:1px 8px;margin:2px;font-weight:600;font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:18px}
 .hid{display:none}
 </style>
 </head>
 <body>
-<header><h1>🚌 Bus Ticket Management System</h1><p>Book, cancel and manage bus tickets</p></header>
+<div class="hero"><div class="hw"><h1>🚌 Bus Ticket Management System</h1><p>Choose a bus, pick your seats and travel with ease.</p><div class="chips"><span>3 routes</span><span>Child &amp; senior discounts</span><span>80% refund on cancellation</span></div></div></div>
 <nav id="nav"></nav>
 <main>
 <section id="t0"></section><section id="t1" class="hid"></section><section id="t2" class="hid"></section><section id="t3" class="hid"></section>
 </main>
 <script>
-var SEATS=20,REFUND=0.8,PASS="admin123";
+var REFUND=0.8,PASS="admin123",KEY="bts2";
 var buses=[
-{no:101,name:"Express Travels",from:"Lahore",to:"Islamabad",time:"06:00 AM",fare:1500,seats:{}},
-{no:102,name:"Royal Cruiser",from:"Karachi",to:"Hyderabad",time:"08:30 AM",fare:800,seats:{}},
-{no:103,name:"Sky Liner",from:"Islamabad",to:"Peshawar",time:"10:00 AM",fare:900,seats:{}},
-{no:104,name:"Night Rider",from:"Lahore",to:"Multan",time:"07:00 PM",fare:1200,seats:{}},
-{no:105,name:"Comfort Line",from:"Karachi",to:"Quetta",time:"09:00 PM",fare:2500,seats:{}}];
-var tickets=[],revenue=0,viewBus=0,bookBus=0,sel=[],admin=false,confirmId=null,bookMsg="",manMsg="",adminMsg="",lastTk=[];
-var tabs=["Buses & Seats","Book Ticket","Cancel / Search","Admin"],cur=0;
-function save(){try{localStorage.setItem("bts",JSON.stringify({t:tickets,r:revenue,s:buses.map(function(b){return b.seats})}))}catch(e){}}
-function load(){try{var d=JSON.parse(localStorage.getItem("bts"));if(d){tickets=d.t;revenue=d.r;d.s.forEach(function(s,i){buses[i].seats=s})}}catch(e){}}
+{no:"KHI-101",route:"Karachi to Lahore",total:40,fare:3500,seats:{}},
+{no:"KHI-202",route:"Karachi to Islamabad",total:30,fare:4500,seats:{}},
+{no:"LHR-303",route:"Lahore to Islamabad",total:25,fare:1500,seats:{}}];
+var tickets=[],viewBus=0,bookBus=0,sel=[],admin=false,tries=0,confirmId=null,bookMsg="",manMsg="",adminMsg="",lastTk=[],lastId=null,cur=0;
+var tabs=["🚌 Buses & Seats","🎟️ Book Ticket","↩️ Cancel Ticket","🔒 Admin Panel"];
+function save(){try{localStorage.setItem(KEY,JSON.stringify({t:tickets,s:buses.map(function(b){return b.seats})}))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.s&&d.s.length===buses.length){tickets=d.t;d.s.forEach(function(s,i){buses[i].seats=s})}}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function free(b){return SEATS-Object.keys(buses[b].seats).length}
-function price(b,age){var p=buses[b].fare;return(age<12||age>=60)?p/2:p}
+function free(b){return buses[b].total-Object.keys(buses[b].seats).length}
+function price(b,age){var p=buses[b].fare;if(age<12)return p/2;if(age>=60)return p*0.8;return p}
+function money(b){var m=0;tickets.forEach(function(t){if(t.active&&t.bus===b)m+=t.fare});return m}
+function arrow(r){return esc(r).replace(" to "," → ")}
 function grid(b,selectable){
- var h='<div class="seats">';
- for(var r=0;r<SEATS/4;r++){h+='<div class="sr">';
-  for(var c=1;c<=4;c++){var s=r*4+c,taken=buses[b].seats[s],on=sel.indexOf(s)>-1;
-   if(taken)h+='<button class="seat x" disabled>'+s+'</button>';
-   else if(selectable)h+='<button class="seat'+(on?' on':'')+'" onclick="toggleSeat('+s+')">'+s+'</button>';
-   else h+='<button class="seat" disabled>'+s+'</button>';
-   if(c==2)h+='<span class="aisle"></span>'}
-  h+='</div>'}
- return h+'</div><p style="color:var(--mut)">Free seats: '+free(b)+' / '+SEATS+' (crossed out = booked)</p>'}
+ var h='<div class="busbody"><div class="front"><span>🧑‍✈️ DRIVER</span><span>FRONT ▲</span></div><div class="sg">';
+ for(var s=1;s<=buses[b].total;s++){
+  if((s-1)%5===2)h+='<span></span>';
+  if(buses[b].seats[s])h+='<button class="seat x" disabled>'+s+'</button>';
+  else if(selectable)h+='<button class="seat'+(sel.indexOf(s)>-1?' on':'')+'" onclick="toggleSeat('+s+')">'+s+'</button>';
+  else h+='<button class="seat" disabled>'+s+'</button>'}
+ return h+'</div></div><div class="leg"><span><i style="background:var(--seat)"></i>Available</span><span><i style="background:var(--pri)"></i>Selected</span><span><i style="background:var(--bd)"></i>Booked</span></div>'}
+function counts(b){return '<p class="mut">Total seats: <b>'+buses[b].total+'</b> · Available: <b>'+free(b)+'</b> · Booked: <b>'+(buses[b].total-free(b))+'</b></p>'}
 function ticketHTML(t,btn){var b=buses[t.bus];
- return '<div class="tk"><h3>🎫 Ticket #'+t.id+'</h3><div><b>'+esc(t.name)+'</b>, age '+t.age+'<br>'+esc(b.name)+' ('+b.no+') · '+b.from+' → '+b.to+'<br>Departure: '+b.time+' · Seat: <b>'+t.seat+'</b><br>Paid: Rs. '+t.paid+' · <span class="'+(t.active?'st-c">CONFIRMED':'st-x">CANCELLED')+'</span></div>'+(btn&&t.active?cancelBtn(t.id):'')+'</div>'}
+ return '<div class="tkt"><div class="tl"><small>BOOKING ID</small><b>'+t.id+'</b><div class="code"></div></div><div class="tr"><div class="top"><span class="route">'+arrow(b.route)+'</span><span class="st '+(t.active?'st-c">BOOKED':'st-x">CANCELLED')+'</span></div><div class="meta"><div><small>Passenger</small><b>'+esc(t.name)+'</b></div><div><small>Age</small><b>'+t.age+'</b></div><div><small>Bus</small><b>'+b.no+'</b></div><div><small>Seat No</small><b>'+t.seat+'</b></div><div><small>Fare</small><b>Rs. '+t.fare+'</b></div></div>'+(t.note?'<div class="note">'+t.note+'</div>':'')+(btn&&t.active?cancelBtn(t.id):'')+'</div></div>'}
 function cancelBtn(id){
- if(confirmId===id)return '<div class="row">Cancel this ticket? 80% refund. <button class="btn red" onclick="doCancel('+id+')">Yes, cancel</button><button class="btn gray" onclick="confirmId=null;draw()">No</button></div>';
+ if(confirmId===id)return '<div class="row">Cancel this ticket? You get 80% of the fare back. <button class="btn red" onclick="doCancel('+id+')">Yes, cancel</button><button class="btn gray" onclick="confirmId=null;draw()">No</button></div>';
  return '<div class="row"><button class="btn red" onclick="confirmId='+id+';draw()">Cancel ticket</button></div>'}
-function busTable(pick,cb){
- var h='<div class="sc"><table><tr><th>#</th><th>Bus No</th><th>Name</th><th>From</th><th>To</th><th>Time</th><th>Fare</th><th>Free</th></tr>';
- buses.forEach(function(b,i){h+='<tr class="pick'+(i===pick?' sel':'')+'" onclick="'+cb+'('+i+')"><td>'+(i+1)+'</td><td>'+b.no+'</td><td>'+b.name+'</td><td>'+b.from+'</td><td>'+b.to+'</td><td>'+b.time+'</td><td>Rs. '+b.fare+'</td><td>'+free(i)+'</td></tr>'});
- return h+'</table></div>'}
+function busCards(pick,cb){
+ var h='<div class="bgrid">';
+ buses.forEach(function(b,i){var pct=Math.round((b.total-free(i))*100/b.total);
+  h+='<div class="bc'+(i===pick?' sel':'')+'" onclick="'+cb+'('+i+')"><div class="bt"><b>'+b.no+'</b><span class="pill">Rs. '+b.fare+'</span></div><div class="rt">'+arrow(b.route)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><small>'+free(i)+' of '+b.total+' seats available</small></div>'});
+ return h+'</div>'}
+function upd(){var el=document.getElementById("sum");if(!el)return;
+ if(!sel.length){el.innerHTML='<span class="mut">Select seats to see your fare.</span>';return}
+ var tot=0,ok=0;sel.forEach(function(s){var g=document.getElementById("ag"+s),a=g?parseInt(g.value,10):NaN;if(a>=1&&a<=120){tot+=price(bookBus,a);ok++}});
+ el.innerHTML='Seats: <b>'+sel.length+'</b> &nbsp;·&nbsp; '+(ok?'Estimated total: <b>Rs. '+tot+'</b>'+(ok<sel.length?' <span class="mut">(enter all ages for the full total)</span>':''):'<span class="mut">Enter ages to see the total fare.</span>')}
 function draw(){
  document.getElementById("nav").innerHTML=tabs.map(function(t,i){return '<button class="'+(i===cur?'on':'')+'" onclick="go('+i+')">'+t+'</button>'}).join("");
  for(var i=0;i<4;i++)document.getElementById("t"+i).className=i===cur?"":"hid";
- document.getElementById("t0").innerHTML='<div class="card"><h3>Available buses</h3><p style="color:var(--mut)">Tap a bus to see its seat layout.</p>'+busTable(viewBus,"setView")+'</div><div class="card"><h3>'+buses[viewBus].name+' · '+buses[viewBus].from+' → '+buses[viewBus].to+'</h3>'+grid(viewBus,false)+'</div>';
+ document.getElementById("t0").innerHTML='<div class="card"><h3>Available buses</h3><p class="mut">Tap a bus to see its seat map.</p>'+busCards(viewBus,"setView")+'</div><div class="card"><h3>Bus '+buses[viewBus].no+' · '+arrow(buses[viewBus].route)+'</h3>'+counts(viewBus)+grid(viewBus,false)+'</div>';
  var f='';
- sel.sort(function(a,b){return a-b}).forEach(function(s){f+='<div class="row"><b>Seat '+s+'</b><input id="nm'+s+'" placeholder="Passenger name"><input id="ag'+s+'" type="number" min="1" max="120" placeholder="Age" style="width:90px"></div>'});
+ sel.sort(function(a,b){return a-b}).forEach(function(s){f+='<div class="row"><b style="min-width:62px">Seat '+s+'</b><input id="nm'+s+'" placeholder="Passenger name"><input id="ag'+s+'" type="number" min="1" max="120" placeholder="Age" style="width:90px" oninput="upd()"></div>'});
  var tk=lastTk.map(function(i){return ticketHTML(tickets[i],false)}).join("");
- document.getElementById("t1").innerHTML='<div class="card"><h3>1. Choose a bus</h3>'+busTable(bookBus,"setBook")+'<h3>2. Select seat(s)</h3>'+grid(bookBus,true)+'<h3>3. Passenger details</h3>'+(f||'<p style="color:var(--mut)">Select at least one seat.</p>')+'<p style="color:var(--mut)">Children under 12 and seniors 60+ get 50% off.</p><button class="btn" onclick="book()">Confirm booking</button>'+(bookMsg?'<div class="msg '+bookMsg[0]+'">'+bookMsg[1]+'</div>':'')+'</div>'+tk;
- document.getElementById("t2").innerHTML='<div class="card"><h3>Search ticket</h3><div class="row"><input id="sid" type="number" placeholder="Ticket ID"><button class="btn" onclick="searchId()">Search by ID</button></div><div class="row"><input id="snm" placeholder="Passenger name"><button class="btn" onclick="searchName()">Search by name</button></div>'+(manMsg?'<div class="msg '+manMsg[0]+'">'+manMsg[1]+'</div>':'')+renderOut()+'</div>';
+ document.getElementById("t1").innerHTML='<div class="card"><h3>1. Choose a bus</h3>'+busCards(bookBus,"setBook")+'</div><div class="card"><h3>2. Select your seat(s)</h3><div class="two"><div>'+grid(bookBus,true)+'</div><div><h3>3. Passenger details</h3>'+(f||'<p class="mut">Select at least one seat on the map.</p>')+'<div class="sum" id="sum"></div><p class="sm">Fare per seat: Rs. '+buses[bookBus].fare+'. Children under 12 pay half. Seniors (60+) get 20% off.</p><button class="btn" onclick="book()">Confirm booking</button>'+(bookMsg?'<div class="msg '+bookMsg[0]+'">'+bookMsg[1]+'</div>':'')+'</div></div></div>'+(tk?'<div class="card"><h3>Your ticket(s)</h3>'+tk+'</div>':'');
+ upd();
+ var o=lastId!==null&&find(lastId)?ticketHTML(find(lastId),true):'';
+ document.getElementById("t2").innerHTML='<div class="card"><h3>Cancel a ticket</h3><p class="mut">Enter your Booking ID to find your ticket. The first booking is 1001.</p><div class="row"><input id="sid" type="number" placeholder="Booking ID"><button class="btn" onclick="searchId()">Find booking</button></div>'+(manMsg?'<div class="msg '+manMsg[0]+'">'+manMsg[1]+'</div>':'')+o+'</div>';
  var a;
- if(!admin){a='<div class="card"><h3>Admin login</h3><div class="row"><input id="pw" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button></div>'+(adminMsg?'<div class="msg err">'+adminMsg+'</div>':'')+'</div>'}
- else{var booked=0;buses.forEach(function(b){booked+=Object.keys(b.seats).length});
-  a='<div class="card"><div class="stat"><div>Total revenue<b>Rs. '+revenue+'</b></div><div>Tickets issued<b>'+tickets.length+'</b></div><div>Seats booked<b>'+booked+'</b></div></div></div>';
-  a+='<div class="card"><h3>Bus-wise report</h3><div class="sc"><table><tr><th>Bus No</th><th>Name</th><th>Booked</th><th>Free</th><th>Occupancy</th></tr>';
-  buses.forEach(function(b,i){var bk=SEATS-free(i);a+='<tr><td>'+b.no+'</td><td>'+b.name+'</td><td>'+bk+'</td><td>'+free(i)+'</td><td>'+Math.floor(bk*100/SEATS)+'%</td></tr>'});
-  a+='</table></div></div><div class="card"><h3>All bookings</h3>';
-  if(!tickets.length)a+='<p>No bookings yet.</p>';
-  else{a+='<div class="sc"><table><tr><th>ID</th><th>Passenger</th><th>Age</th><th>Bus</th><th>Seat</th><th>Paid</th><th>Status</th></tr>';
-   tickets.forEach(function(t){a+='<tr><td>'+t.id+'</td><td>'+esc(t.name)+'</td><td>'+t.age+'</td><td>'+buses[t.bus].no+'</td><td>'+t.seat+'</td><td>'+t.paid+'</td><td>'+(t.active?'Confirmed':'Cancelled')+'</td></tr>'});a+='</table></div>'}
-  a+='<div class="row"><button class="btn gray" onclick="admin=false;draw()">Logout</button></div></div>'}
+ if(!admin){a='<div class="card"><h3>🔒 Admin login</h3><p class="mut">Enter the admin password to see all bookings.</p><div class="row"><input id="pw" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button></div>'+(adminMsg?'<div class="msg err">'+adminMsg+'</div>':'')+'</div>'}
+ else{var tot=0;buses.forEach(function(b,i){tot+=money(i)});
+  a='<div class="card"><div class="stat"><div>Total money collected<b>Rs. '+tot+'</b></div><div>Bookings made<b>'+tickets.length+'</b></div></div><p class="sm">(Cancelled tickets are not counted)</p></div><div class="card"><h3>All bookings</h3>';
+  if(!tickets.length)a+='<div class="empty">No bookings yet.</div>';
+  else{a+='<div class="sc"><table><tr><th>ID</th><th>Passenger</th><th>Age</th><th>Bus</th><th>Seat</th><th>Fare</th><th>Status</th></tr>';
+   tickets.forEach(function(t){a+='<tr><td>'+t.id+'</td><td>'+esc(t.name)+'</td><td>'+t.age+'</td><td>'+buses[t.bus].no+'</td><td>'+t.seat+'</td><td>Rs. '+t.fare+'</td><td><span class="st '+(t.active?'st-c">Booked':'st-x">Cancelled')+'</span></td></tr>'});a+='</table></div>'}
+  a+='</div><div class="card"><h3>Booked seats in every bus</h3>';
+  buses.forEach(function(b,i){var l=Object.keys(b.seats).map(Number).sort(function(x,y){return x-y}),pct=Math.round(l.length*100/b.total);
+   a+='<div style="margin-bottom:14px"><b>Bus '+b.no+'</b> <span class="mut">('+esc(b.route)+')</span><div class="bar" style="margin:6px 0"><i style="width:'+pct+'%"></i></div>Booked seat numbers: '+(l.length?l.map(function(n){return '<span class="chip">'+n+'</span>'}).join(""):'none')+'<br><span class="sm">Total booked: '+l.length+' of '+b.total+' · Money collected: Rs. '+money(i)+'</span></div>'});
+  a+='<div class="row"><button class="btn gray" onclick="admin=false;tries=0;draw()">Logout</button></div></div>'}
  document.getElementById("t3").innerHTML=a}
 function go(i){cur=i;draw()}
 function setView(i){viewBus=i;draw()}
 function setBook(i){bookBus=i;sel=[];bookMsg="";lastTk=[];draw()}
 function toggleSeat(s){var k=sel.indexOf(s);if(k>-1)sel.splice(k,1);else sel.push(s);
  var keep={};sel.forEach(function(x){var n=document.getElementById("nm"+x),g=document.getElementById("ag"+x);if(n)keep[x]=[n.value,g.value]});
- draw();for(var x in keep){document.getElementById("nm"+x).value=keep[x][0];document.getElementById("ag"+x).value=keep[x][1]}}
+ draw();for(var x in keep){document.getElementById("nm"+x).value=keep[x][0];document.getElementById("ag"+x).value=keep[x][1]}upd()}
 function book(){
  lastTk=[];if(!sel.length){bookMsg=["err","Please select at least one seat."];draw();return}
  var data=[];
@@ -114,21 +143,21 @@ function book(){
   if(!n){bookMsg=["err","Enter a name for seat "+s+"."];draw();return}
   if(!(a>=1&&a<=120)){bookMsg=["err","Enter a valid age (1-120) for seat "+s+"."];draw();return}
   data.push([s,n,a])}
- data.forEach(function(d){var id=1001+tickets.length,t={id:id,name:d[1],age:d[2],bus:bookBus,seat:d[0],paid:price(bookBus,d[2]),active:true};
-  tickets.push(t);buses[bookBus].seats[d[0]]=id;revenue+=t.paid;lastTk.push(tickets.length-1)});
- sel=[];bookMsg=["ok","Booking successful! "+data.length+" ticket(s) issued."];save();draw()}
+ var total=0;
+ data.forEach(function(d){var id=1001+tickets.length,fare=price(bookBus,d[2]),note=d[2]<12?"Child discount applied (50%).":(d[2]>=60?"Senior citizen discount applied (20%).":"");
+  var t={id:id,name:d[1],age:d[2],bus:bookBus,seat:d[0],fare:fare,active:true,note:note};
+  tickets.push(t);buses[bookBus].seats[d[0]]=id;total+=fare;lastTk.push(tickets.length-1)});
+ sel=[];bookMsg=["ok","Booking successful! Total fare for "+data.length+" ticket(s): Rs. "+total];save();draw()}
 function find(id){for(var i=0;i<tickets.length;i++)if(tickets[i].id===id)return tickets[i];return null}
-var lastQ=null;
-function searchId(){var id=parseInt(document.getElementById("sid").value,10),t=find(id);confirmId=null;
- if(!t){manMsg=["err","Ticket not found!"];lastQ=null}else{manMsg="";lastQ=["id",id]}draw()}
-function searchName(){var n=document.getElementById("snm").value.trim().toLowerCase(),r=tickets.filter(function(t){return t.name.toLowerCase()===n});confirmId=null;
- if(!n||!r.length){manMsg=["err","No tickets found for that name."];lastQ=null}else{manMsg="";lastQ=["name",n]}draw()}
+function searchId(){var id=parseInt(document.getElementById("sid").value,10);confirmId=null;
+ if(!find(id)){manMsg=["err","Booking ID not found!"];lastId=null}else{manMsg="";lastId=id}draw()}
 function doCancel(id){var t=find(id);if(!t||!t.active)return;
- var refund=t.paid*REFUND;t.active=false;delete buses[t.bus].seats[t.seat];revenue-=refund;confirmId=null;
- manMsg=["ok","Ticket cancelled. Refund (80%): Rs. "+refund];save();
- draw()}
-function renderOut(){if(!lastQ)return "";if(lastQ[0]==="id"){var t=find(lastQ[1]);return t?ticketHTML(t,true):""}return tickets.filter(function(x){return x.name.toLowerCase()===lastQ[1]}).map(function(x){return ticketHTML(x,true)}).join("")}
-function login(){if(document.getElementById("pw").value===PASS){admin=true;adminMsg=""}else adminMsg="Wrong password! Access denied.";draw()}
+ t.active=false;delete buses[t.bus].seats[t.seat];confirmId=null;
+ manMsg=["ok","Ticket "+id+" cancelled successfully. Refund amount (80% of fare): Rs. "+t.fare*REFUND];save();draw()}
+function login(){
+ if(tries>=3){adminMsg="Too many wrong attempts. Access denied.";draw();return}
+ if(document.getElementById("pw").value===PASS){admin=true;adminMsg=""}
+ else{tries++;adminMsg=tries>=3?"Too many wrong attempts. Access denied.":"Wrong password! ("+tries+" of 3 attempts used)"}draw()}
 load();draw();
 </script>
 </body>
